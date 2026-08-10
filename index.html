@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinturela - Tienda de Pinturas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎨 Pinturela</div>
+    <nav>
+      <button class="nav-btn active" onclick="mostrarSeccion('inicio')">Inicio</button>
+      <button class="nav-btn" onclick="mostrarSeccion('catalogo')">Catálogo</button>
+      <button class="nav-btn" onclick="mostrarSeccion('pedido')">Pedido (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <section id="inicio" class="seccion active">
+      <div class="hero">
+        <h1>Bienvenido a Pinturela</h1>
+        <p>Encuentra el color perfecto y los mejores accesorios para renovar tu hogar.</p>
+        <button class="btn-primary" onclick="mostrarSeccion('catalogo')">Explorar Catálogo</button>
+      </div>
+    </section>
+
+    <section id="catalogo" class="seccion">
+      <h2>Nuestro Catálogo</h2>
+      <div class="grid-productos" id="productos-container">
+        </div>
+    </section>
+
+    <section id="pedido" class="seccion">
+      <h2>Resumen de Tu Pedido</h2>
+      
+      <div class="pedido-layout">
+        <div class="tabla-carrito">
+          <ul id="lista-carrito" class="lista-items">
+            </ul>
+          <div class="total-box">
+            <strong>Total a pagar: $<span id="total-precio">0.00</span></strong>
+          </div>
+        </div>
+
+        <form id="form-pedido" onsubmit="procesarPedido(event)" class="form-compra">
+          <h3>Datos del Cliente</h3>
+          <div class="campo">
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+          </div>
+          <div class="campo">
+            <label for="direccion">Dirección de Entrega:</label>
+            <input type="text" id="direccion" required placeholder="Calle, Número, Colonia">
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" required placeholder="55 1234 5678">
+          </div>
+          <button type="submit" class="btn-primary">Confirmar Pedido</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
